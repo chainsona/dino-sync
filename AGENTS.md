@@ -18,6 +18,7 @@ lua tests/run.lua
 python3 tests/check_assets.py
 npm run test:site
 npm run test:emulator
+npm run test:security
 ```
 
 `npm run test:emulator` boots two copies of the official WebAssembly firmware

@@ -22,3 +22,4 @@ date: 2026-12-25
 | Document | Description |
 |---|---|
 | [Reverse-engineering notes](./01a2aa571e827962-reverse-engineering-notes.md) | Records what the tweet actually contains, what the tutorial teaches, and which design choices were inferred. |
+| [Security: wireless mesh takeover](./security/01a2aa6ecd2770bc-wireless-mesh-takeover.md) | Confirmed forged-mesh takeover and 32-bit clock wrap, the ESP-NOW/Android reachability boundary, evidence and fix guidance. |

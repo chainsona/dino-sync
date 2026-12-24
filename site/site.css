@@ -121,6 +121,9 @@
     padding: 105px 0 110px; }
   .proof-copy > p:not(.eyebrow) { color: var(--body); font-size: 14px; line-height: 1.7; max-width: 49ch; }
   .proof-copy > p + p { margin-top: 14px; }
+  .security-note { padding-left: 14px; border-left: 2px solid #ffba72; color: #bdb2d0 !important; font-size: 12px !important; }
+  .security-note strong { color: #ffd29d; }
+  .security-note a { color: #ffd29d; text-decoration: none; border-bottom: 1px solid #8f6730; }
   .proof-copy h2 { font-size: clamp(39px, 5vw, 68px); }
   .proof-copy .button { margin-top: 30px; }
   .test-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 0;

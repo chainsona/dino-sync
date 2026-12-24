@@ -8,7 +8,8 @@
     "build": "node tools/build_site.mjs",
     "test": "lua tests/run.lua && python3 tests/check_assets.py",
     "test:emulator": "node tools/emulator/run.mjs",
-    "test:site": "node tests/site.test.mjs"
+    "test:site": "node tests/site.test.mjs",
+    "test:security": "node tools/security/forge_mesh.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

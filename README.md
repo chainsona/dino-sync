@@ -82,6 +82,7 @@ lua tests/run.lua
 python3 tests/check_assets.py
 npm run test:site
 npm run test:emulator
+npm run test:security
 ```
 
 Measured on 2026-12-25:
@@ -92,6 +93,7 @@ Measured on 2026-12-25:
 | Package contract | 7 files / 105,415 bytes; four 64×40, 12-frame GIFs; only `mesh` and `led` |
 | Official store compiler 5.5.1-sol.1 | `main.lua` and `lib/sync.lua` compile; the same test suite passes on the official 32-bit VM |
 | Official emulator, two iframes | Distinct badge ids, mesh channel 6, preview stayed local, badge 01 moved both 1→2, badge 02 wrapped to 4, CANCEL exited, relaunch restored 4 |
+| Wireless takeover reproducer | Forged HELLO + APP frames moved both badges to dino 4 at clock `2147483647`; victim SELECT wrapped to `-2147483648` |
 | Heap | 63,111 bytes peak in the final two-badge run; 67,154 bytes after 23 rapid switches, against a 98,304-byte cap |
 | Browser errors | 0 page errors, 0 script errors, 0 OOMs, 0 long callbacks |
 | Site | Desktop 1440 + mobile 390: no overflow, images and local links resolved |
@@ -118,6 +120,21 @@ The app heartbeats its complete state every 1.5 s and immediately on launch.
 That lets a newcomer catch up and recovers from loss without reply storms.
 LEFT/RIGHT never increment the clock, so holding a direction cannot flood
 the four-messages-per-second mesh.
+
+## Security
+
+Dino Sync deliberately treats the mesh as an untrusted display channel. Mesh
+frames are unauthenticated: a device that can transmit ESP-NOW action frames
+on the event channel can introduce a fresh badge id and forge a winning dino
+pick without a mesh key or bridge code. A forged `s = 2147483647` also exposes
+a 32-bit Lamport-clock wrap in v1.0.0. The full evidence, frame layout and
+Android reachability analysis are in the
+[wireless takeover advisory](docs/security/01a2aa6ecd2770bc-wireless-mesh-takeover.md).
+
+The confirmed impact is limited to Dino Sync state corruption/denial — no
+wallet, account, or code execution is exposed. Stock Android cannot inject
+ESP-NOW alone; a phone-operated attack needs an ESP32 companion (or a rooted,
+injection-capable Wi-Fi driver).
 
 ## Project map
 

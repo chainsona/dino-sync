@@ -119,6 +119,7 @@
           <h2>Two copies.<br>One firmware.</h2>
           <p>The playground boots two instances of Solana's official WebAssembly emulator. They get real unclaimed badge ids from the badge API, join mesh channel 6, and use the firmware's own BroadcastChannel radio.</p>
           <p>The headless test presses the hardware keys, checks both saved states and the live label, waits past heartbeats to prove a preview stays local, then exits and relaunches to prove storage persists.</p>
+          <p class="security-note"><strong>Security scope.</strong> Dino Sync trusts unauthenticated mesh state. An ESP-NOW transmitter can forge a pick; treat this as a display toy. <a href="https://github.com/chainsona/dino-sync/blob/main/docs/security/01a2aa6ecd2770bc-wireless-mesh-takeover.md">Read the wireless advisory ↗</a></p>
           <dl class="test-results">
             <div><dt>13</dt><dd>Lua state-machine tests</dd></div>
             <div><dt>63 KB</dt><dd>peak Lua heap</dd></div>
