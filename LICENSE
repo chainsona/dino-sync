@@ -1,0 +1,18 @@
+Dino Sync Source-Available License
+
+Copyright (c) 2026 Soona. All rights reserved.
+
+This repository is source-available, not open source. You may read, clone and
+fork the repository for personal, non-commercial evaluation, testing and
+research. You may run the included demo site locally for those purposes.
+
+No other permission is granted. In particular, you may not redistribute,
+sublicense, sell, publish a modified version, or operate a public or
+commercial service from this code or its assets without prior written
+permission from the copyright holder.
+
+Third-party files keep their own licenses and are not covered by this notice:
+the Solana OS emulator files in site/emulator/ are MIT-licensed by Solana
+Foundation (see site/emulator/LICENSE-solana-os); the source silhouettes in
+art-src/icons/ and the derived GIF artwork are CC BY 3.0 by Lorc and
+Delapouite (see art-src/icons/CREDITS.md).

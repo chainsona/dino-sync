@@ -1,0 +1,16 @@
+{
+  "name": "dino-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dino Sync — a Solana OS badge app that shares animations over the mesh.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build_site.mjs",
+    "test": "lua tests/run.lua && python3 tests/check_assets.py",
+    "test:emulator": "node tools/emulator/run.mjs",
+    "test:site": "node tests/site.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

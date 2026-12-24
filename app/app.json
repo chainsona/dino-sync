@@ -1,0 +1,11 @@
+{
+  "id": "dino-sync",
+  "name": "Dino Sync",
+  "version": "1.0.0",
+  "author": "@chainsona",
+  "summary": "Pick a dino and send it to every badge around you.",
+  "icon": "shuffle",
+  "accent": "9945FF",
+  "category": "social",
+  "permissions": ["mesh", "led"]
+}

@@ -1,0 +1,12 @@
+I (5959) os_mesh: mesh channel 6
+> lua run dino-sync
+I (6120) lua: dino-sync: booted (17732 bytes of Lua heap, compiled here)
+> lua mem
+running dino-sync: 63079 bytes of Lua heap (peak 63111, cap 98304)
+I (5873) os_mesh: mesh channel 6
+I (6024) lua: dino-sync: booted (17732 bytes of Lua heap, compiled here)
+I (10726) lua: dino-sync: closed (peak 63100 bytes, 3880 steps)
+I (10745) lua: dino-sync: booted (17863 bytes of Lua heap, compiled here)
+running dino-sync: 61865 bytes of Lua heap (peak 61865, cap 98304)
+last run dino-sync: Lua heap peak 63100 bytes (cap 98304), 0 left after close
+  most instructions in one callback 3880 (cap 200000)

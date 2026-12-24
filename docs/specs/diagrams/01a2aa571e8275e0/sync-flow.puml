@@ -1,0 +1,21 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultTextAlignment center
+participant "Badge A" as A
+participant "Badge B" as B
+participant "Solana OS relay" as R
+
+note over A: LEFT/RIGHT\npreview only
+A -> A: SELECT\nclock = clock + 1\nchoose winner
+A ->> B: complete state (radio)\n{v=1, i, s, b}
+note right of B: validate and compare\n(clock, winner)
+B -> B: adopt if newer\nset animation + pulse LEDs
+
+A ->> B: complete state (heartbeat)\n{v=1, i, s, b}
+note over A, B: every 1.5 s\npeers expire after 6 s
+
+B ->> R: bridge (optional)
+R ->> A: same complete-state messages
+
+note over A, B: both badges show the same dino\nA retransmits state, never an instruction
+@enduml

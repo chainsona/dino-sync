@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dino Sync — one tweet, rebuilt on Solana OS</title>
+  <meta name="description" content="Reverse engineering a Solana Breakpoint badge idea into a real, open-source, badge-to-badge animation app.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="./">DINO<span>/</span>SYNC</a>
+    <nav aria-label="Site">
+      <a href="#read">The read</a>
+      <a href="#built">What shipped</a>
+      <a href="./play/">Playground</a>
+      <a href="https://github.com/chainsona/dino-sync">Source ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">BREAKPOINT 2026 · REVERSE-ENGINEERED BADGE APP</p>
+        <h1>ONE TWEET.<br>FOUR DINOS.<br><em>ZERO SERVERS.</em></h1>
+        <p class="lede">One AI-generated image said badges should talk. A 32-minute tutorial showed how. We read both, kept the mechanism, and rebuilt the imagined <strong>Dino Sync</strong> as a working Solana OS app.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="./play/">Play with two live badges <span>↗</span></a>
+          <a class="text-link" href="./live/">Run one on the firmware</a>
+        </div>
+        <dl class="facts">
+          <div><dt>4</dt><dd>animated dinos</dd></div>
+          <div><dt>2</dt><dd>permissions</dd></div>
+          <div><dt>0</dt><dd>servers owned</dd></div>
+          <div><dt>100%</dt><dd>real firmware demo</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-label="Dino Sync artwork from the rebuilt app">
+        <div class="art-halo"></div>
+        <div class="mini-badge mini-badge-back">
+          <span class="mini-label">DINO SYNC</span>
+          <img src="./live/app/art/ptero.gif" alt="Ptero Glide animated card">
+          <span class="mini-caption">2 / 4 · PTERO GLIDE</span>
+        </div>
+        <div class="mesh-label"><span></span> mesh.send("*") <span></span></div>
+        <div class="mini-badge mini-badge-front">
+          <div class="mini-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="mini-label">DINO SYNC <b>1 LINKED</b></span>
+          <img src="./live/app/art/egg.gif" alt="Egg Tumble animated card">
+          <span class="mini-caption">4 / 4 · EGG TUMBLE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="read" id="read">
+      <header class="section-head">
+        <p class="eyebrow">01 / THE READ</p>
+        <h2>What the tweet actually is.</h2>
+        <p>Read the artifact before copying the picture. The details change what there is to build.</p>
+      </header>
+
+      <div class="evidence-grid">
+        <article class="evidence">
+          <span class="num">01</span>
+          <h3>It is an image, not a video.</h3>
+          <p>The post says “one last video”, but X serves a single image at <code>/photo/1</code>, marked <b>Made with AI</b>. There was no shipped Dino Sync app to scrape — the app had to be designed.</p>
+          <a href="https://x.com/HeyAndyS/status/2120597274589839454" target="_blank" rel="noreferrer">Open the tweet ↗</a>
+        </article>
+        <article class="evidence">
+          <span class="num">02</span>
+          <h3>The picture contains the protocol.</h3>
+          <p>The mock terminal reads <code>mesh.send("*", { i = i })</code>, then <code>on_mesh</code> replaces <code>ui.anim(...)</code>. That is enough for a broadcast-one-index design; validation, ordering, and liveness still have to be built.</p>
+          <a href="https://github.com/chainsona/dino-sync/blob/main/docs/specs/01a2aa571e8275e0-dino-sync.md" target="_blank" rel="noreferrer">Read the spec ↗</a>
+        </article>
+        <article class="evidence">
+          <span class="num">03</span>
+          <h3>The tutorial fills in the primitives.</h3>
+          <p>A 32:02 Solandy tutorial, published Nov 11, demonstrates <code>profile</code>, <code>mesh.nearby</code>, <code>mesh.bridge</code>, incoming messages and GIFs. It uses a “friends” colour demo — not Dino Sync — so the synced animation is the delta.</p>
+          <a href="https://www.youtube.com/watch?v=eq0bYNEQZ7E" target="_blank" rel="noreferrer">Watch the tutorial ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="built" id="built">
+      <header class="section-head">
+        <p class="eyebrow">02 / WHAT SHIPPED</p>
+        <h2>State, not instructions.</h2>
+        <p>A tiny app with a sharp failure model: previews stay local, SELECT publishes a Lamport-stamped state, and the next heartbeat heals a dropped frame.</p>
+      </header>
+
+      <div class="principles">
+        <article>
+          <span class="glyph">↔</span>
+          <h3>Four animated cards</h3>
+          <p>Rex Roar, Ptero Glide, Plesio Drift and Egg Tumble. Four 64×40 looping GIFs, rendered at 3× on the 320×218 app screen.</p>
+        </article>
+        <article>
+          <span class="glyph">⌁</span>
+          <h3>Broadcast over mesh</h3>
+          <p>No pairing, no server of ours, no wallet. The badge broadcasts one small JSON table to every nearby badge running the same app. DOWN calls the OS bridge panel.</p>
+        </article>
+        <article>
+          <span class="glyph">↻</span>
+          <h3>Converges under loss</h3>
+          <p>A complete state heartbeat every 1.5 s. The Lamport clock orders choices; the winning badge id breaks ties. A sender never echoes its own message.</p>
+        </article>
+        <article>
+          <span class="glyph">◉</span>
+          <h3>Fits the real badge</h3>
+          <p>Only <code>mesh</code> and <code>led</code>. Four preloaded animations keep the heap flat: 63 KB peak in the two-badge firmware test, against a 96 KB cap.</p>
+        </article>
+      </div>
+
+      <div class="proof">
+        <div class="proof-copy">
+          <p class="eyebrow">03 / VERIFIED, NOT MOCKED</p>
+          <h2>Two copies.<br>One firmware.</h2>
+          <p>The playground boots two instances of Solana's official WebAssembly emulator. They get real unclaimed badge ids from the badge API, join mesh channel 6, and use the firmware's own BroadcastChannel radio.</p>
+          <p>The headless test presses the hardware keys, checks both saved states and the live label, waits past heartbeats to prove a preview stays local, then exits and relaunches to prove storage persists.</p>
+          <dl class="test-results">
+            <div><dt>13</dt><dd>Lua state-machine tests</dd></div>
+            <div><dt>63 KB</dt><dd>peak Lua heap</dd></div>
+            <div><dt>0</dt><dd>script errors</dd></div>
+          </dl>
+          <a class="button primary" href="./play/">Try the live sync <span>↗</span></a>
+        </div>
+        <figure class="proof-shot">
+          <img src="./assets/two-badges.png" alt="Screenshot of the two-badge playground with both official emulators showing Egg Tumble">
+          <figcaption>Actual headless output from <code>tools/emulator/run.mjs</code>: both badges show Egg Tumble after a SELECT on badge 02.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="try">
+      <div>
+        <p class="eyebrow">RUN THE APP</p>
+        <h2>On a Breakpoint badge.</h2>
+        <p>Download the release ZIP, upload it at the official <a href="https://solana.com/breakpoint/badge/apps/submit">App Store submit page</a>, or copy the <code>app/</code> folder onto a badge over USB.</p>
+      </div>
+      <pre><code>app/
+  app.json      permissions: mesh, led
+  main.lua      UI + heartbeat + key handling
+  lib/sync.lua  pure clock + peer state
+  art/*.gif     4 × 64×40, 12 frames
+
+press LEFT / RIGHT  preview locally
+press SELECT        commit + broadcast
+press DOWN          open the OS bridge
+press CANCEL        exit (state persists)</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <span>DINO/SYNC · a working answer to one X post.</span>
+    <span>Dino silhouettes: Lorc &amp; Delapouite, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Solana OS emulator: Solana Foundation, MIT.</span>
+  </footer>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

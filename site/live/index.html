@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dino Sync — live on Solana OS</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./live.css">
+</head>
+<body>
+  <main class="live-shell">
+    <header class="live-head">
+      <a class="wordmark" href="../">DINO<span>/</span>SYNC</a>
+      <p class="micro">SOLANA OS 0.5.9+ · OFFICIAL WASM EMULATOR</p>
+    </header>
+
+    <section class="stage" aria-label="Dino Sync running on an emulated Solana badge">
+      <div class="device">
+        <div class="device-top"><span>SOLANA</span><span class="device-tag">BADGE / 01</span></div>
+        <div class="led-row" aria-hidden="true">
+          <i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i>
+          <i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i>
+        </div>
+        <canvas id="screen" width="320" height="240" aria-label="Solana OS screen"></canvas>
+        <div class="device-keys" aria-label="Badge keys">
+          <button type="button" data-key="left" aria-label="Left">←</button>
+          <button type="button" data-key="select" class="key-wide">SELECT</button>
+          <button type="button" data-key="right" aria-label="Right">→</button>
+          <button type="button" data-key="down" aria-label="Down">↓</button>
+          <button type="button" data-key="back">CANCEL</button>
+        </div>
+      </div>
+
+      <aside class="live-copy">
+        <p class="eyebrow">LIVE DEMO · REAL FIRMWARE</p>
+        <h1>Pick a dino.<br>Watch it travel.</h1>
+        <p>This is not a web mock-up. The official Solana OS firmware is running in WebAssembly, with Dino Sync installed on its virtual SD card.</p>
+        <ul class="steps">
+          <li><kbd>←</kbd> <kbd>→</kbd> preview a dino</li>
+          <li><kbd>SELECT</kbd> broadcast your pick</li>
+          <li><kbd>↓</kbd> open the bridge panel</li>
+          <li><kbd>CANCEL</kbd> leave the app</li>
+        </ul>
+        <p class="note">The emulator joins Solana's demo Wi-Fi automatically. Open a second badge from the playground and both will find each other on mesh channel 6.</p>
+        <div class="actions">
+          <a class="button" href="../play/">Open the two-badge playground <span>↗</span></a>
+          <a class="text-link" href="../">Back to the breakdown</a>
+        </div>
+        <p class="status-line"><span id="emu-state">Booting firmware…</span><span id="emu-id"></span></p>
+      </aside>
+    </section>
+
+    <details class="console-wrap">
+      <summary>Badge console</summary>
+      <pre id="log" aria-label="Solana OS console output"></pre>
+    </details>
+  </main>
+  <script type="module" src="./driver.mjs"></script>
+  <script type="module">
+    const state = document.getElementById("emu-state");
+    const id = document.getElementById("emu-id");
+    const buttons = document.querySelectorAll("[data-key]");
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      window.emuApi?.tap(button.dataset.key);
+    }));
+    const poll = setInterval(() => {
+      if (!window.emuApi) return;
+      state.textContent = window.emuApi.error ? "Emulator error" :
+        window.emuApi.ready ? "Firmware running" : "Booting firmware…";
+      if (window.emuApi.badgeId) id.textContent = `badge ${window.emuApi.badgeId}`;
+      if (window.emuApi.ready || window.emuApi.error) clearInterval(poll);
+    }, 200);
+  </script>
+</body>
+</html>

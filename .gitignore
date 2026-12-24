@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+site/live/app/
+site/assets/
+test-results/
+playwright-report/
+dist/
+__pycache__/
+*.pyc

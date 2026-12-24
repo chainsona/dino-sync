@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dino Sync — two-badge playground</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./play.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="../">DINO<span>/</span>SYNC</a>
+    <nav aria-label="Site">
+      <a href="../live/">Single badge</a>
+      <a href="https://github.com/chainsona/dino-sync">Source</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">THE TWO-BADGE PLAYGROUND</p>
+        <h1>Press a key.<br><em>Watch it travel.</em></h1>
+      </div>
+      <div class="intro-copy">
+        <p>Two instances of the official Solana OS firmware are running below. They share a virtual room over the same mesh protocol as the physical badges.</p>
+        <p class="howto"><b>Click a badge's keys</b>, or click a badge and use <kbd>←</kbd> <kbd>→</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd>. The dino is shared; a little preview is not.</p>
+      </div>
+    </section>
+
+    <section class="arena" aria-label="Two emulated Solana badges">
+      <article class="badge" data-badge="0" tabindex="0" aria-label="Emulated badge 1. Focus here to use the arrow keys.">
+        <header class="badge-head">
+          <span class="badge-number">BADGE 01</span>
+          <span class="badge-state" data-state>WAKING…</span>
+        </header>
+        <div class="bezel">
+          <div class="led-strip" aria-hidden="true">
+            <i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i>
+            <i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i>
+          </div>
+          <iframe title="Solana OS emulator, badge 1" src="../live/?embed=1&amp;badge=1"></iframe>
+        </div>
+        <div class="controls" aria-label="Badge 1 keys">
+          <button type="button" data-key="left" aria-label="Left">←</button>
+          <button type="button" data-key="select" class="select">SELECT</button>
+          <button type="button" data-key="right" aria-label="Right">→</button>
+          <button type="button" data-key="down" aria-label="Down">↓ <small>bridge</small></button>
+          <button type="button" data-key="back" class="cancel">CANCEL</button>
+        </div>
+      </article>
+
+      <div class="mesh" aria-hidden="true">
+        <span class="mesh-line"></span>
+        <span class="mesh-node">ESP-NOW</span>
+        <span class="mesh-line"></span>
+      </div>
+
+      <article class="badge" data-badge="1" tabindex="0" aria-label="Emulated badge 2. Focus here to use the arrow keys.">
+        <header class="badge-head">
+          <span class="badge-number">BADGE 02</span>
+          <span class="badge-state" data-state>WAKING…</span>
+        </header>
+        <div class="bezel">
+          <div class="led-strip" aria-hidden="true">
+            <i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i>
+            <i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i>
+          </div>
+          <iframe title="Solana OS emulator, badge 2" src="../live/?embed=1&amp;badge=2"></iframe>
+        </div>
+        <div class="controls" aria-label="Badge 2 keys">
+          <button type="button" data-key="left" aria-label="Left">←</button>
+          <button type="button" data-key="select" class="select">SELECT</button>
+          <button type="button" data-key="right" aria-label="Right">→</button>
+          <button type="button" data-key="down" aria-label="Down">↓ <small>bridge</small></button>
+          <button type="button" data-key="back" class="cancel">CANCEL</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="readout" role="status" aria-live="polite">
+      <span class="pulse" aria-hidden="true"></span>
+      <span id="readout">Bringing both badges onto the mesh…</span>
+    </div>
+
+    <section class="after">
+      <div class="code-card">
+        <span class="code-label">WHAT MOVES</span>
+        <pre><span class="c-p">mesh.send</span>(<span class="c-s">"*"</span>, msg)
+
+<span class="c-p">function</span> <span class="c-g">on_mesh</span>(from, msg)
+  sync:receive(from, msg, now)
+  show_dino()
+<span class="c-p">end</span></pre>
+        <p>The wire message is a small JSON table — a dino index, a Lamport clock, and the winner's badge id. Select sends complete state, every 1.5 s repeats it, and the newer clock wins.</p>
+      </div>
+      <div class="after-copy">
+        <p class="eyebrow">WHY IT STAYS IN SYNC</p>
+        <h2>State, not instructions.</h2>
+        <p>A dropped packet cannot desynchronise you for long, and a late duplicate cannot undo a fresh choice. The next heartbeat carries the whole story.</p>
+        <a class="text-link" href="https://github.com/chainsona/dino-sync/blob/main/docs/specs/01a2aa571e8275e0-dino-sync.md">Read the protocol spec <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Built for the Solana Breakpoint 2026 badge.</span>
+    <span>No wallet. No server. No sign-up.</span>
+  </footer>
+
+  <script src="./play.js"></script>
+</body>
+</html>
